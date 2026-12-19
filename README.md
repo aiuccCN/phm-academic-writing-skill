@@ -1,60 +1,46 @@
-<h1 align="center">PHM 科研工作流</h1>
-<p align="center"><strong>面向机械装备故障诊断、状态评估、寿命预测与预测性维护的两套研究技能</strong></p>
-<p align="center"><a href="#快速开始">快速开始</a> · <a href="#两套技能">两套技能</a> · <a href="#研究流程">研究流程</a> · <a href="#示例">示例</a></p>
+<p align="center"><img src="assets/cover.svg" width="900" alt="PHM Academic Writing Skill：润色文字，保留证据"></p>
 
-先确认现场问题是否成立，再用可复算的实验验证，最后写成读者能理解、审稿人能核对的论文。
+<p align="center"><a href="#先看效果">效果</a> · <a href="#快速开始">安装与调用</a> · <a href="#四种编辑模式">编辑模式</a> · <a href="references/examples.md">中英文示例</a></p>
+
+**给已有稿件做语言润色，不替作者做研究。** 面向 PHM 与工程论文，支持英文 SCI 期刊稿和中文博士学位论文。可改一句、一个摘要或整篇稿件；不自动扩写贡献，不改数字、公式或论断。
+
+## 先看效果
+
+> **原句**：The proposed method was demonstrated to have an excellent capability of prediction under operating conditions that were previously unseen.  
+> **润色**：The method predicted bearing temperature under a load condition not seen during training.
+
+这里假定上下文已经明确是轴承温度和一个未参与训练的负荷工况。如果原稿没交代对象或工况数量，**不能这样补写**；只能把信息缺口留给作者。
+
+> **原句**：该方法实现了对设备运行状态表征能力的有效提升。  
+> **润色**：在所测试的两种负荷下，该方法重构振动信号的误差均低于线性基线。
+
+这里假定结果表确实给出了两种负荷及对照。把能够核对的比较写出来，不把重构误差写成故障诊断准确率。更多边界示例见 [对照样例](references/examples.md)。
 
 ## 快速开始
 
-从 GitHub 下载仓库，按下表选择一个技能。将该技能的完整目录放入项目的 `.agents/skills/`，保留 `SKILL.md` 与相对的 `references/`。
+1. 下载发布包，把包含 `SKILL.md`、`references/` 的完整目录放入 `.agents/skills/phm-academic-writing-skill/`。
+2. 在 Codex 中调用技能，再贴入原文或指定文件和段落：
 
-| 想做什么 | 安装到项目中 | 在 Codex 中调用 |
+   ```text
+   $phm-academic-writing-skill 轻改这段英文摘要。保留原有数字、比较对象和结论强度，只给改后文本。
+   ```
+   ```text
+   $phm-academic-writing-skill 润色第二章 2.1 节。只调整表达，不改章节结构。术语不确定的地方另列。
+   ```
+
+## 四种编辑模式
+
+| 模式 | 适合 | 默认交付 |
 | --- | --- | --- |
-| 润色或审查现有论文 | `.agents/skills/phm-academic-writing-skill/` | `$phm-academic-writing-skill` |
-| 从选题、实验推进到写作与交付 | `.agents/skills/dingyu-research-workflow/` | `$dingyu-research-workflow` |
+| **轻改** | 语法、搭配、去赘词；一句或一节 | 可替换文本，不附逐句评论 |
+| **段落润色** | 调整句序、主语与段落信息重心 | 可替换文本；另列可能影响技术含义的疑点 |
+| **摘要润色** | 一段内讲清问题、方法、结果与范围 | 摘要改稿；数字、字数或证据待核项（如有） |
+| **一致性检查** | 同义混用、单位、交叉引用、摘要与结果对不上 | 只读清单：位置、冲突、建议；不修改正文 |
 
-第一个技能使用仓库根目录的 `SKILL.md` 和 `references/`。第二个直接复制下方链接指向的整个目录即可。两者是独立的 Markdown 技能，不需要一起安装。
+**工作顺序：** 锁定改动范围 → 标记不能改变的事实 → 逐句与逐段润色 → 回查数字、限定词和引文 → 交付替换稿或只读清单。
 
-## 两套技能
+### 核心文件
 
-| 模块 | 什么时候用 | 交付什么 |
-| --- | --- | --- |
-| [PHM 论文润色](SKILL.md) | 已有稿件，只润色、查摘要、核术语数字或做全文审查 | 可替换文本、定位明确的审查意见与待核项 |
-| [个人科研工作流](skills/dingyu-research-workflow/) | 需要选题、文献对照、统一数据集、设计实验、改稿或准备交付 | 有依据的研究判断、实验路线、修订稿或可核验的交付记录 |
+[技能入口](SKILL.md) · [编辑流程](references/workflow.md) · [英文期刊](references/sci.md) · [中文博士论文](references/dissertation.md) · [边界样例](references/examples.md)
 
-**润色指南：** [SCI 英文稿](references/sci.md) · [中文博士论文](references/dissertation.md) · [分轮审查流程](references/workflow.md)
-
-**研究指南：** [问题与实验](skills/dingyu-research-workflow/references/research.md) · [双轨写作](skills/dingyu-research-workflow/references/writing.md) · [审核与交付](skills/dingyu-research-workflow/references/delivery.md) · [验收用例](skills/dingyu-research-workflow/references/acceptance.md)
-
-## 研究流程
-
-```mermaid
-flowchart LR
-  A["01 选题与文献"] --> B["02 数据与实验"]
-  B --> C["03 证据核查"]
-  C --> D["04 SCI 或博士论文"]
-  D --> E["05 审查与交付"]
-  C -. "证据不足：回到验证" .-> B
-```
-
-1. **选题与文献**：先写清对象、工况、现场现象与所需判断。用常规方法作参照，确认现有方法在哪个条件下不够用。
-2. **数据与实验**：优先复用统一数据池与划分。每项实验说明要回答的问题，以及哪些结果会推翻当前判断。
-3. **证据核查**：核对照、分母、未来信息和工况边界。仿真、公开台架、离线记录与现场验证分别报告。
-4. **写作**：按 SCI 期刊稿或博士毕业论文选择不同叙事；已有摘要、母稿和结论按任务约定保护。
-5. **审查与交付**：只读审稿不改稿；文件修改另存，列出已核实证据与待核事项。所需工具不可用时如实标记，不把计划写成已完成。
-
-## 示例
-
-```text
-$dingyu-research-workflow 只读审查这一章：先判断现场问题是否成立，
-再列出能区分现有方法和新方法的最小实验。不改母稿。
-```
-
-```text
-$phm-academic-writing-skill 只润色 SCI 引言。摘要和实验结果保持原样；
-发现数字或引用冲突请另列，不替我改。
-```
-
-## 使用边界
-
-仓库仅包含工作流、润色规范和虚构示例；不收录发表记录、稿件、数据或私有项目材料，不自动投稿。主页的流程导航与模块组织参考 [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)，润色的分轮检查参考 [SCIwrite](https://github.com/labarba/sciwrite)。两者都不是安装依赖。
+本技能不做选题、设计或运行实验，也不用于规避 AI 披露与检测。所有样例均为虚构，不包含发表记录、原稿、项目数据或凭证。分轮审校的组织方式参考 [SCIwrite](https://github.com/labarba/sciwrite)，不是安装依赖。

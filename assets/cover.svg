@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="224" viewBox="0 0 900 224" role="img" aria-labelledby="title desc">
+<title id="title">PHM Academic Writing Skill</title>
+<desc id="desc">SCI English manuscripts and Chinese doctoral thesis editing</desc>
+<rect x="0" y="0" width="900" height="224" rx="18" fill="#132638"/>
+<path d="M622 171h225M690 145v45M769 145v45" stroke="#315068" fill="none" stroke-width="1"/>
+<path d="M622 171h42l13-17 13 34 16-52 18 35h35l13-12 15 12h60" fill="none" stroke="#71d4bf" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="48" y="41" width="34" height="4" rx="2" fill="#71d4bf"/>
+<text x="48" y="81" fill="#94e0ce" font-size="13" letter-spacing="3.5" font-family="system-ui, sans-serif">MANUSCRIPT EDITING</text>
+<text x="46" y="130" fill="#f6f8fa" font-size="43" font-weight="700" font-family="system-ui, sans-serif">PHM Academic Writing Skill</text>
+<text x="49" y="176" fill="#c4d7e1" font-size="16" font-family="system-ui, sans-serif">SCI English  /  Chinese doctoral theses</text>
+</svg>

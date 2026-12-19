@@ -1,26 +1,7 @@
-# 英文 SCI 论文润色
+# 英文 SCI 润色
 
-## 按段落承担的任务编辑
-
-| 部分 | 优先保留或写清 | 不应通过润色引入 |
-| --- | --- | --- |
-| Title | 研究对象、任务及有辨识度的方法；不强求三者都出现 | 无比较依据的形容词或未经验证的应用范围 |
-| Abstract | 具体困难、解决思路、核心结果及适用条件；数字配指标、对照和场景 | 新数字、独立测试未支持的泛化、超出数据的结论 |
-| Introduction | 已有方法解决了什么，仍在哪个条件下遇到什么问题；贡献应回答该问题 | 逐篇罗列、虚构行业需求、模板式 “few studies have…” |
-| Methods | 输入、输出、假设、符号和约束；说明机理实际改变了什么 | 把常规操作包装成创新，或删去影响复现的设置 |
-| Results / Discussion | 先报最有信息的差异，再交代比较口径、解释和边界 | 逐行读表；把推测机制写成已证实；漏掉影响主张的失败条件 |
-| Conclusion | 回答研究问题，说明证据支持到哪里 | 重复整篇摘要，或把单一案例推广到全部设备 |
-
-## 句子、术语和比较
-
-- 优先使用该领域通用术语和可辨认的动作动词。主动或被动按句子焦点选择；不机械地删掉 we。按期刊或原稿统一拼写、时态和缩写。
-- 精确区分 percentage points 与 percent、平均值与单次记录、设备数与时间窗数。只有检验及语境支持时才使用 statistically significant。大范围性能主张应与外部对比范围一致；比较预算、输入和时间点不一致时不能直接下优劣结论。
-- 若只提供一段，不假装已查阅全文或图表。期刊政策、引用和 DOI 需要在实际可访问时核对；不把披露写成通用固定模板。
-
-## 示例（虚构，只示范句法）
-
-原句：The proposed framework demonstrates outstanding robustness and broad generalizability in complex industrial environments.
-
-若材料只包含同一装置的两种噪声条件，可写：The estimator retained lower reconstruction error than the spline baseline at both noise levels tested on the same rig.
-
-如果原稿没有两档噪声下的对照结果，不使用这句。改写保留现有证据，并把缺失对照列为待核，不能靠填入形容词补足。
+- **句子**：先找动作与主体。把冗长名词结构改为实义动词；主被动服务于信息重心，不机械改 we，也不因换语态丢掉操作者或条件。避免无证据的 robust、novel、significant、universal。
+- **段落**：每段有一个清楚任务，优先呈现问题、比较或结果，再写条件与必要背景。可调整句序但不另写研究故事。避免用表示因果的连接词，连接原稿中仅仅相邻的结果。
+- **摘要**：保留问题、方法、关键结果和适用范围。有目标期刊要求时按其结构和字数；无要求则保留当前位置与体裁，不强制 Nature 模板。首处缩写与正文独立核对；正文未给结果不补造。
+- **方法/结果措辞**：保持复现关键条件及单位。Precision、accuracy、error、bias 和 uncertainty 不是同义词；at 20% noise 与 across noise levels 不能互换。显著只有统计证据支持时才译为 statistically significant。
+- **引用与英文规范**：按原稿或期刊统一拼写和术语。末句微调不能改变引用的覆盖范围；未查看论文只标记引文待核，不擅补 DOI 或替换文献。
