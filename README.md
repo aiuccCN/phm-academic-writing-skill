@@ -1,2 +1,35 @@
-# phm-academic-writing-skill
-Evidence-grounded editing for PHM journal papers and doctoral dissertations.
+# PHM 论文润色技能
+**PHM Academic Writing Skill**
+
+面向故障诊断、状态评估、退化与寿命预测、预测性维护（PHM）的学术写作。把工况、物理机制和实验依据写清楚，去掉模板化表达，不改研究事实。
+
+| 你正在改什么 | 先看哪里 | 重点 |
+| --- | --- | --- |
+| 英文 SCI 期刊论文 | [SCI 论文润色](references/sci.md) | 问题讲具体，贡献与证据对应，结果写明比较条件 |
+| 中文博士毕业论文 | [博士毕业论文润色](references/dissertation.md) | 章节各自回答一个问题，统一术语、符号、图表和数据口径 |
+| 接入 Codex 或了解完整流程 | [技能入口](SKILL.md) | 选择体裁、限定修改范围、复核技术含义 |
+
+## 改前与改后
+
+**改前：** 多源异构监测信息交叠导致动态状态表征存在显著复杂性。
+
+**改后：** 负荷调整和部件性能变化都会改变排汽温度。当两类影响发生在同一时间段，仅凭排汽温度的变化难以判定其来源。
+
+这是措辞示例，不是实验结论。只有原稿确实讨论该测量量和这两类影响时，才应这样改。
+
+## 开始使用
+
+1. 下载仓库，将包含 `SKILL.md` 和 `references/` 的完整目录放入项目的 `.agents/skills/phm-academic-writing-skill/`。不要只复制入口文件。
+2. 在支持 Skills 的 Codex 中调用：
+
+   ```text
+   $phm-academic-writing-skill 润色这段 SCI 摘要。保留数值、对照和推断强度；把待核事项另列。
+   ```
+
+   ```text
+   $phm-academic-writing-skill 润色博士论文第二章引言。不改章节结构，写清工况、物理对象和研究问题。
+   ```
+
+## 修改边界
+
+默认保留作者观点、实验结果和章节结构。不编造数据与文献，不把仿真或离线回放写成现场验证，也不为了行文流畅而删掉关键限制。本技能不用于规避 AI 检测或披露要求。
