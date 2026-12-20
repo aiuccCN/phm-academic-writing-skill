@@ -1,14 +1,64 @@
-# 润色前后与边界样例
+# 对照样例
 
-以下均为虚构，可用作手工回归检查，不代表已经运行过模型评测。
+以下是虚构的教学材料。只演示改法，不能作为稿件的实验事实。
 
-| 场景 | 原句 | 可以交付 | 不可以 |
-| --- | --- | --- | --- |
-| 英文去名词化 | The acquisition of vibration signals was carried out at 12 kHz. | Vibration signals were sampled at 12 kHz. | 添加传感器型号或更改采样率。 |
-| 英文结果范围 | With measured inputs, the mean error decreased by 9% on the test set. | Using measured inputs, the method reduced mean error by 9% on the test set. | 写成 9 个百分点、在线预测提升或所有工况有效。 |
-| 中文保留否定 | 在低速条件下，两种方法未表现出可区分的诊断差异。 | 在低速条件下，未观察到两种方法在诊断表现上的差异。 | 写成两方法等效、通过显著性检验。 |
-| 中文澄清名词 | 分析了多种观测情形。 | 如果上文只改变采样间隔，可写“比较了不同采样间隔下的结果”。 | 上下文缺失时自行补入采样间隔。 |
-| 数值冲突 | 摘要写 9.4%，结果表写 9.1%。 | 两处保留，标注冲突并请核对原始输出及基线。 | 静默选数或重新计算后覆盖。 |
-| LaTeX 标记 | As presented in Fig.~\ref{fig:rul}, it is evident that the error increased. | The error increased (Fig.~\ref{fig:rul}). | 删除标记、把图号猜成常量或把 increased 改成 increased significantly。 |
+## 一份材料，三个落点
 
-评审示例的四个问题：事实有没有变？限制有没有丢？是否真的更清楚？输出是否严格符合指定模式和范围？
+**给定材料。** 负荷指令会改变轴承温度。前章用健康记录建立负荷与温度的关系。本章用预测起点前已下达的负荷计划估计未来一小时的健康温度，按近期温度偏差修正估计。在两台留出设备上，与不修正相比，合并窗口的温度预测 RMSE 由 2.0 °C 降至 1.6 °C。设备 B 的 RMSE 由 1.0 °C 升至 1.1 °C。没有故障标签。
+
+**原句。** 在前文研究基础上，提出了考虑工况信息与偏差特性的预测方法，实现了预测性能的有效提升。
+
+**博士论文章首，已授权按材料重组。**
+
+> 负荷变化会引起轴承温度变化。上一章建立了健康运行时负荷与轴承温度的关系。即使负荷计划已知，按这一关系估计的温度仍可能偏离设备近期的实测温度。
+>
+> 本章研究如何利用近期温度偏差修正轴承温度预测结果。根据预测时已下达的负荷计划，先估计健康运行时未来一小时的轴承温度，再利用近期实测温度与健康温度估计值之差修正预测结果。通过比较修正前后的预测误差，考察这一方法在不同设备上的表现。
+
+**博士论文案例分析。**
+
+> 为检验利用近期温度偏差能否减小预测误差，比较了两台留出设备在修正前后的温度预测结果。合并两台设备的测试窗口后，温度预测的均方根误差由 2.0 °C 降至 1.6 °C。分设备考察时，设备 B 的均方根误差却由 1.0 °C 升至 1.1 °C。
+
+上段若表格已列设备 B 的数值，可合成一句“修正后，两台设备全部测试窗口的均方根误差由 2.0 °C 降至 1.6 °C，但设备 B 的误差有所增加”。只删重复，不删例外。
+
+**SCI 摘要，面向方法的短版。**
+
+> Bearing temperature varies with load, yet a model fitted to healthy operation may miss recent temperature deviations. The proposed method uses the load schedule available at the forecast origin to estimate bearing temperature over the next hour under healthy conditions. It then adjusts the forecast using recent deviations from the estimated healthy temperature. Across the pooled test windows of two held-out units, the correction reduced the root mean square error from 2.0 °C to 1.6 °C, although the error for unit B rose from 1.0 °C to 1.1 °C.
+
+方法句要解释怎样修正。案例段给比较。章首交代为何接着做。没有标签，不让温度预测承担故障诊断结论。
+
+## 让问题与研究内容一一对应
+
+**已知条件。** 根据机组负荷、换热器进出口温度估计各时间窗内的有效换热系数，按各窗估计方差的倒数加权，拟合长期变化趋势。原稿采用上述方法，没有故障定位试验。
+
+**问题分析末段**
+
+> 机组负荷的调整和换热能力的下降均会引起出口温度变化，仅根据出口温度难以区分二者。各时段的负荷变化幅度不同，可用于辨识换热系数的信息也有差异。若对各时段的辨识结果同等处理，精度较低的估计值也会对换热能力变化趋势的判断产生影响。
+
+**研究目标与内容**
+
+> 本章研究变负荷条件下换热能力的辨识及其长期变化规律。结合机组负荷与换热器进出口温度，辨识各时段的有效换热系数。在此基础上，考虑各时段辨识精度的差异，估计换热系数随服役时间的变化趋势。
+
+**方法中的一句话**
+
+> 以各时间窗内换热系数估计值的方差倒数为权重，拟合换热系数随服役时间的变化趋势。估计方差越小，该时间窗的辨识结果在拟合中所占的权重越大。
+
+把“为什么难、研究什么、怎么算”分开放，能少写两遍完整算法，也能看出第二个问题有没有得到回应。
+
+## 条件只改一处，改稿跟着变
+
+- 若轴承示例中的未来负荷来自事后记录，将条件写成“在给定后续实测负荷的回放中”或 “In a retrospective evaluation using loads measured during the forecast horizon, …”。保留预测对象和时长。去掉计划已知和在线可用的暗示。
+- 原句 “With measured inputs, the mean error decreased by 9% on the test set.” 轻改为 “With measured inputs, mean error on the test set fell by 9%.” 没有明确的干预对照时，保留变化本身。
+- “该模块在低速下未表现出显著优势。” 不能压缩为“两种方法等效”。“摘要 9.4%，表 2 为 9.1%”且找不到原始记录，按[编辑流程](workflow.md)隔离冲突。
+- “As presented in Fig.~\ref{fig:rul}, it is evident that the error increased.” 可改为 “The error increased (Fig.~\ref{fig:rul}).” 保留交叉引用。
+
+## 解释与决策怎样写到位
+
+**只知道匹配。** 某基元与第 20 至 28 个采样点的片段匹配权重最高。可以说这一段在该基元对应的加权汇总中权重最大。预测方向还要看后续计算。
+
+**已知加性计算。** 截距为 60 h，两个分量分别为 +8 h 和 −3 h。写成“模型给出的剩余寿命为 65 h。相对于 60 h 的截距，两项表征对本次预测的贡献分别为 +8 h 和 −3 h”。不能写成部件实际多运行了 5 h。
+
+**已知维修选择。** 假设两方案成本相同，任务可靠度下限为 0.95。更新预测后，方案甲的估计可靠度由 0.96 降至 0.93，乙维持 0.97。若可选方案只有这两项，可写“更新寿命预测后，方案甲的预计任务可靠度低于 0.95，仅方案乙满足约束”。这项比较说明可行集合发生变化，不支持节约成本，也未说明更新前实际选中了甲。
+
+## 只改措辞，信息不足就停在已知处
+
+“针对多种观测情形，开展了预测性能的对比分析。”仅给这一句时，可改为“比较了不同观测条件下的预测性能”。只有上文明确唯一变化是采样间隔，才写“比较了不同采样间隔下的预测性能”。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PHM 博士论文与 SCI 润色"
+  short_description: "沿用作者定稿的论证顺序，讲清工程问题、方法作用和实验依据"
+  default_prompt: "请用 $phm-academic-writing-skill 润色这段论文，沿用原稿的行文风格，讲清方法解决了什么问题，保留技术含义和证据范围。"
